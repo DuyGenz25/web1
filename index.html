@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta
+      name="description"
+      content="Học từ vựng tiếng Anh hiệu quả với flashcard và phương pháp lặp lại ngắt quãng."
+    />
+    <title>Morrow — Học tiếng Anh mỗi ngày</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Morrow, trang chủ">
+          <span class="brand-mark">m</span>
+          <span>morrow<span class="brand-period">.</span></span>
+        </a>
+        <p class="sidebar-label">KHÔNG GIAN HỌC TẬP</p>
+        <nav class="side-nav" aria-label="Điều hướng chính">
+          <button class="nav-item is-active" data-view="home">
+            <span class="nav-icon">⌂</span> Tổng quan
+          </button>
+          <button class="nav-item" data-view="library">
+            <span class="nav-icon">▤</span> Bộ thẻ
+          </button>
+          <button class="nav-item" data-view="review">
+            <span class="nav-icon">↻</span> Ôn tập
+            <span class="nav-count" id="sidebar-due">0</span>
+          </button>
+        </nav>
+        <div class="sidebar-tip">
+          <span class="tip-sparkle">✳</span>
+          <p class="tip-title">Một chút mỗi ngày</p>
+          <p class="tip-copy">10 phút ôn tập hôm nay sẽ giúp bạn tiến xa hơn.</p>
+        </div>
+        <div class="sidebar-profile">
+          <div class="avatar">B</div>
+          <div><strong>Người học</strong><span>Tiếng Anh · A2–B1</span></div>
+          <span class="profile-dots">···</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">m</span><b>morrow<span class="brand-period">.</span></b></div>
+          <div class="breadcrumb"><span>Không gian học tập</span><span class="breadcrumb-slash">/</span><strong id="page-label">Tổng quan</strong></div>
+          <button class="topbar-add" data-open-create><span>＋</span> Tạo thẻ mới</button>
+        </header>
+
+        <section class="view is-visible" id="home-view">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow" id="today-label">THỨ HAI, NGÀY 25 THÁNG 12</p>
+              <h1>Chào bạn, <span class="serif-accent">hôm nay</span> thế nào?</h1>
+              <p class="welcome-copy">Chỉ cần một chút kiên trì, bạn sẽ tiến bộ mỗi ngày.</p>
+            </div>
+            <div class="streak-pill"><span>✳</span><strong id="streak-count">0</strong> ngày liên tiếp</div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="hero-kicker"><span class="live-dot"></span> NHỊP HỌC CỦA BẠN</span>
+              <h2>Mỗi từ mới,<br />một <span>cánh cửa</span> mở ra.</h2>
+              <p>Ôn đúng lúc để ghi nhớ lâu hơn.<br />Bạn đang làm rất tốt — cứ tiếp tục nhé!</p>
+              <button class="hero-button" data-start-review> Bắt đầu ôn tập <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="art-sun"></div>
+              <div class="art-card">
+                <span class="art-card-label">WORD OF THE DAY</span>
+                <strong>serendipity</strong>
+                <span class="art-pronunciation">/ˌser.ənˈdɪp.ə.ti/</span>
+                <span class="art-meaning">sự tình cờ may mắn</span>
+                <span class="art-line"></span>
+                <span class="art-example">“Finding this café was pure serendipity.”</span>
+              </div>
+              <span class="art-star star-one">✳</span><span class="art-star star-two">✦</span>
+              <span class="art-leaf">〰</span>
+            </div>
+            <div class="hero-bottom"><span>✳</span> Hôm nay là một ngày tốt để học thêm điều mới.</div>
+          </div>
+
+          <div class="section-heading">
+            <div><p class="eyebrow">LỘ TRÌNH CỦA BẠN</p><h2>Tiến bộ mỗi ngày</h2></div>
+            <button class="text-button" data-view="library">Xem bộ thẻ <span>→</span></button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card review-stat">
+              <div class="stat-top"><span class="stat-icon lavender">↻</span><span class="stat-period">HÔM NAY</span></div>
+              <strong class="stat-number" id="due-count">0</strong>
+              <span class="stat-title">Thẻ cần ôn</span>
+              <div class="stat-foot"><span class="mini-progress"><i id="due-progress"></i></span><span id="review-progress-label">Sẵn sàng bắt đầu</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon mint">▤</span><span class="stat-period">TỔNG CỘNG</span></div>
+              <strong class="stat-number" id="total-count">0</strong>
+              <span class="stat-title">Từ trong thư viện</span>
+              <div class="stat-foot"><span class="stat-foot-dot"></span><span id="new-card-label">Bắt đầu xây dựng vốn từ</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon peach">✳</span><span class="stat-period">THÓI QUEN</span></div>
+              <strong class="stat-number"><span id="streak-stat">0</span><small> ngày</small></strong>
+              <span class="stat-title">Chuỗi học tập</span>
+              <div class="stat-foot"><span class="stat-foot-dot peach-dot"></span><span>Học một chút, nhớ thật lâu</span></div>
+            </article>
+          </div>
+
+          <div class="bottom-grid">
+            <section class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">ÔN TẬP GẦN ĐÂY</p><h3>Thẻ đang chờ bạn</h3></div><button class="icon-button" data-view="review" aria-label="Mở ôn tập">↗</button></div>
+              <div class="up-next-list" id="up-next-list"></div>
+            </section>
+            <section class="quote-card">
+              <span class="quote-mark">“</span>
+              <blockquote>One language sets you in a corridor for life. Two languages open every door along the way.</blockquote>
+              <div class="quote-credit"><span></span> FRANK SMITH</div>
+              <span class="quote-flower" aria-hidden="true">✳</span>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="library-view">
+          <div class="page-intro">
+            <p class="eyebrow">BỘ SƯU TẬP CỦA BẠN</p>
+            <div class="intro-row"><div><h1>Thư viện <span class="serif-accent">từ vựng</span></h1><p class="welcome-copy">Những từ bạn đang học, tất cả ở một nơi.</p></div><button class="primary-button" data-open-create>＋ Tạo thẻ mới</button></div>
+          </div>
+          <div class="library-toolbar">
+            <div class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Tìm từ hoặc nghĩa..." aria-label="Tìm từ hoặc nghĩa" /></div>
+            <span class="library-total" id="library-total">0 thẻ</span>
+          </div>
+          <div class="flashcard-grid" id="flashcard-grid"></div>
+        </section>
+
+        <section class="view" id="review-view">
+          <div class="review-header"><p class="eyebrow">ÔN TẬP THÔNG MINH</p><h1>Chậm lại để <span class="serif-accent">ghi nhớ.</span></h1><p class="welcome-copy">Não bộ ghi nhớ tốt nhất khi bạn gặp lại một từ đúng lúc.</p></div>
+          <div class="review-stage" id="review-stage"></div>
+        </section>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Điều hướng chính">
+        <button class="mobile-nav-item is-active" data-view="home"><span>⌂</span>Tổng quan</button>
+        <button class="mobile-nav-item" data-view="library"><span>▤</span>Bộ thẻ</button>
+        <button class="mobile-nav-item" data-view="review"><span>↻</span>Ôn tập</button>
+      </nav>
+    </div>
+
+    <dialog class="create-dialog" id="create-dialog">
+      <form id="create-form">
+        <div class="dialog-heading"><div><p class="eyebrow">MỞ RỘNG VỐN TỪ</p><h2>Tạo <span class="serif-accent">flashcard</span></h2></div><button type="button" class="dialog-close" data-close-create aria-label="Đóng">×</button></div>
+        <label class="form-label" for="word-input">Từ hoặc cụm từ tiếng Anh <span>*</span></label>
+        <input id="word-input" name="word" required maxlength="80" placeholder="Ví dụ: serendipity" autocomplete="off" />
+        <label class="form-label" for="meaning-input">Nghĩa tiếng Việt <span>*</span></label>
+        <input id="meaning-input" name="meaning" required maxlength="160" placeholder="Ví dụ: sự tình cờ may mắn" />
+        <label class="form-label" for="example-input">Câu ví dụ <small>(không bắt buộc)</small></label>
+        <textarea id="example-input" name="example" maxlength="240" rows="3" placeholder="Ví dụ: Finding this café was pure serendipity."></textarea>
+        <p class="form-note">Thẻ mới sẽ xuất hiện trong lượt ôn tập tiếp theo.</p>
+        <div class="dialog-actions"><button type="button" class="secondary-button" data-close-create>Để sau</button><button type="submit" class="primary-button">Lưu flashcard <span>→</span></button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
